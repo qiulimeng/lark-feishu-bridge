@@ -1,0 +1,87 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: lark-feishu-bridge
+  jackson:
+    default-property-inclusion: non_null
+
+# ============================================================
+# 桥接服务配置
+# ============================================================
+bridge:
+  lark:
+    process-name: "Lark.exe"
+    dedupe-size: 500
+    # ── CDP 方案（推荐，无需截图）─────────────────────────────────
+    # 启用前请先在 Lark 快捷方式的「目标」末尾追加：
+    #   --remote-debugging-port=9222
+    # 然后通过该快捷方式重新启动 Lark，再把下面改为 true
+    cdp-enabled: false
+    cdp-port: 9222
+    # ── 重要联系人（模糊匹配，消息来源含关键字则连续推送）────────
+    # 填写后，该联系人发消息时会连续推送 urgent-repeat-count 次
+    important-senders:
+      - "HR值班号CB（考勤福利）"
+      # - "张三"
+      # - "老板"
+    # 重复推送次数（默认 10 次）
+    urgent-repeat-count: 10
+    # 每次推送间隔毫秒（默认 5000ms = 5秒）
+    urgent-repeat-interval-ms: 1000
+
+  # ── Bark 推送（iPhone）──────────────────────────────────────
+  bark:
+    # 【必填】打开 iPhone 上的 Bark App，首页显示的 key
+    # 例如: AbCdEfGhIjKlMnOpQrStUv
+    key: "rSUmLMqhBW2NmVaJhdNptJ"
+
+    # Bark 官方服务器（自建服务器才需要修改）
+    server: "https://api.day.app"
+
+    # 通知标题前缀
+    title-prefix: "[Lark消息提醒]"
+
+    # 通知声音（收到消息时的提示音）
+    # 可选值: alarm, anticipate, bell, birdsong, bloom, calypso,
+    #         chime, choo, descent, electronic, fanfare, glass,
+    #         gotosleep, healthnotification, horn, ladder,
+    #         minuet, multiwayinvitation, newmail, noir,
+    #         paymentsuccess, shake, sherwood, spell, suspense,
+    #         telegraph, tiptoes, typewriters, update
+    sound: "alarm"
+
+    # 通知级别:
+    #   active         - 普通通知（默认）
+    #   timeSensitive  - 时效性通知，可穿透「专注模式」（推荐）
+    #   passive        - 安静通知，不亮屏
+    level: "timeSensitive"
+
+    # 通知分组名（Bark App 内归类查看）
+    group: "Lark"
+
+    # 是否自动复制通知内容到剪贴板
+    auto-copy: false
+
+  # ── WxPusher 推送（微信）─────────────────────────────────────
+  wx-pusher:
+    # 【必填1】在 https://wxpusher.zjiecode.com/admin/ 创建应用后获取 AppToken
+    app-token: ""
+    # 【必填2】扫码关注应用后，在管理台「用户管理」中查看 UID
+    # 多个 UID 用英文逗号分隔，例如: UID_aaa,UID_bbb
+    uids: ""
+    title-prefix: "[Lark消息提醒]"
+
+  # ── 飞书推送（可选，与 Bark 可同时启用）──────────────────────
+  feishu:
+    # 飞书自定义机器人 Webhook（没有可留空）
+    webhook-url: "https://open.feishu.cn/open-apis/bot/v2/hook/0fbc026f-4b9e-4086-8481-a594525029ef"
+    secret: ""
+    title-prefix: "[Lark消息提醒]"
+
+logging:
+  level:
+    com.tbpay.larkmonitor: INFO
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{25} - %msg%n"

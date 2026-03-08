@@ -1,0 +1,166 @@
+{
+  "groups": [
+    {
+      "name": "bridge",
+      "type": "com.tbpay.larkmonitor.config.BridgeConfig",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig"
+    },
+    {
+      "name": "bridge.bark",
+      "type": "com.tbpay.larkmonitor.config.BridgeConfig$Bark",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig"
+    },
+    {
+      "name": "bridge.feishu",
+      "type": "com.tbpay.larkmonitor.config.BridgeConfig$Feishu",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig"
+    },
+    {
+      "name": "bridge.lark",
+      "type": "com.tbpay.larkmonitor.config.BridgeConfig$Lark",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig"
+    },
+    {
+      "name": "bridge.wx-pusher",
+      "type": "com.tbpay.larkmonitor.config.BridgeConfig$WxPusher",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig"
+    }
+  ],
+  "properties": [
+    {
+      "name": "bridge.bark.auto-copy",
+      "type": "java.lang.Boolean",
+      "description": "是否自动复制消息内容到剪贴板",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.group",
+      "type": "java.lang.String",
+      "description": "通知分组（方便在 Bark App 中归类查看）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.key",
+      "type": "java.lang.String",
+      "description": "【必填】Bark 推送 Key 打开 iPhone 上的 Bark App，首页显示的 key 字符串 或完整的推送 URL 前缀，如 https:\/\/api.day.app\/xxxxxx",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.level",
+      "type": "java.lang.String",
+      "description": "通知级别 active（默认）\/ timeSensitive（时效性，可穿透专注模式）\/ passive（安静）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.server",
+      "type": "java.lang.String",
+      "description": "Bark 服务器地址（使用官方服务器无需修改） 自建服务器时改为自己的地址",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.sound",
+      "type": "java.lang.String",
+      "description": "通知声音（留空使用默认） 可选值见: https:\/\/bark.day.app\/#\/tutorial 例如: alarm, anticipate, bell, birdsong, bloom 等",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.bark.title-prefix",
+      "type": "java.lang.String",
+      "description": "通知标题前缀",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Bark"
+    },
+    {
+      "name": "bridge.feishu.secret",
+      "type": "java.lang.String",
+      "description": "飞书机器人签名 Secret（可选）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Feishu"
+    },
+    {
+      "name": "bridge.feishu.title-prefix",
+      "type": "java.lang.String",
+      "description": "通知标题前缀",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Feishu"
+    },
+    {
+      "name": "bridge.feishu.webhook-url",
+      "type": "java.lang.String",
+      "description": "飞书自定义机器人 Webhook URL（可选，与 Bark 二选一或同时使用）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Feishu"
+    },
+    {
+      "name": "bridge.lark.cdp-enabled",
+      "type": "java.lang.Boolean",
+      "description": "是否启用 Chromium DevTools Protocol 方案（推荐，无需截图）。 启用后需要在 Lark 启动参数里加 --remote-debugging-port=9222",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.cdp-port",
+      "type": "java.lang.Integer",
+      "description": "Chromium 远程调试端口，与 Lark 启动参数保持一致",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.dedupe-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.important-senders",
+      "type": "java.util.List<java.lang.String>",
+      "description": "重要联系人列表（支持模糊匹配，只要消息来源包含其中任意一个关键字即触发） 例如: [\"张三\", \"老板\", \"Boss\"]",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.notification-max-height",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.notification-max-width",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.process-name",
+      "type": "java.lang.String",
+      "description": "Lark 进程名",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.scan-interval-ms",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.urgent-repeat-count",
+      "type": "java.lang.Integer",
+      "description": "重要联系人消息的重复推送次数（默认 10 次）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.lark.urgent-repeat-interval-ms",
+      "type": "java.lang.Integer",
+      "description": "重复推送间隔毫秒数（默认每 5 秒推一次）",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$Lark"
+    },
+    {
+      "name": "bridge.wx-pusher.app-token",
+      "type": "java.lang.String",
+      "description": "WxPusher AppToken（从 https:\/\/wxpusher.zjiecode.com\/admin\/ 创建应用后获取） 留空则不推送微信",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$WxPusher"
+    },
+    {
+      "name": "bridge.wx-pusher.title-prefix",
+      "type": "java.lang.String",
+      "description": "通知标题前缀",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$WxPusher"
+    },
+    {
+      "name": "bridge.wx-pusher.uids",
+      "type": "java.lang.String",
+      "description": "接收消息的用户 UID（在 WxPusher 管理台扫码关注后获取，多个用英文逗号分隔） 例如: UID_xxxxxxxxxxxxxxxx",
+      "sourceType": "com.tbpay.larkmonitor.config.BridgeConfig$WxPusher"
+    }
+  ],
+  "hints": []
+}
