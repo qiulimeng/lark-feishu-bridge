@@ -1,5 +1,5 @@
 server:
-  port: 8090
+  port: 8091
 
 spring:
   application:
@@ -24,10 +24,9 @@ bridge:
     # 填写后，该联系人发消息时会连续推送 urgent-repeat-count 次
     important-senders:
       - "HR值班号CB（考勤福利）"
-      # - "张三"
-      # - "老板"
+
     # 重复推送次数（默认 10 次）
-    urgent-repeat-count: 10
+    urgent-repeat-count: 1000
     # 每次推送间隔毫秒（默认 5000ms = 5秒）
     urgent-repeat-interval-ms: 1000
 
@@ -62,7 +61,7 @@ bridge:
     group: "Lark"
 
     # 是否自动复制通知内容到剪贴板
-    auto-copy: false
+    auto-copy: true
 
   # ── WxPusher 推送（微信）─────────────────────────────────────
   wx-pusher:
@@ -76,7 +75,7 @@ bridge:
   # ── 飞书推送（可选，与 Bark 可同时启用）──────────────────────
   feishu:
     # 飞书自定义机器人 Webhook（没有可留空）
-    webhook-url: "https://open.feishu.cn/open-apis/bot/v2/hook/0fbc026f-4b9e-4086-8481-a594525029ef"
+    webhook-url: ""
     secret: ""
     title-prefix: "[Lark消息提醒]"
 
